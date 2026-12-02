@@ -2,7 +2,7 @@
 
 StudyMate's screens are designed in Figma first, then built in `src/client`.
 
-**Figma file:** (link coming soon)
+**Figma file:** [StudyMate – App Screens](https://www.figma.com/design/mXaKfBCjm8TyIau08KZCjR)
 
 ## Main screens
 
