@@ -208,33 +208,33 @@ const screens = {
 
   // 2 · Home / Search
   home() {
-    app.innerHTML = `<div class="page"><div class="hero">
+    app.innerHTML = `<div class="page wide"><div class="hero">
         <div class="hero-top">
           <div><p class="hi">Hi ${demoUser.first} 👋</p><h1>Find a study group</h1>
             <span class="online"><i></i><span id="online">${live.online}</span> students online now</span></div>
           <a class="bell" href="#/mine" aria-label="Reminders">${icon("bell")}<span class="dot"></span></a>
         </div>
-      </div>
-      <label class="search">${icon("search")}<input id="search" placeholder="Course code, e.g. DCIT 303" value="${esc(query)}"></label>
-      <div class="stats-strip">
-        <div class="stat"><b id="st-students">${live.students.toLocaleString()}</b><span>Students</span></div>
-        <div class="stat"><b id="st-groups">${live.groups}</b><span>Active groups</span></div>
-        <div class="stat"><b id="st-sessions">${live.sessions}</b><span>Sessions</span></div>
-      </div>
-      <div class="chips">
-        <button class="chip ${filter === "all" ? "active" : ""}" data-f="all">All</button>
-        <button class="chip ${filter === "today" ? "active" : ""}" data-f="today">Today</button>
-        <button class="chip ${filter === "week" ? "active" : ""}" data-f="week">This week</button>
+        <label class="search">${icon("search")}<input id="search" placeholder="Course code, e.g. DCIT 303" value="${esc(query)}"></label>
       </div>
       <div class="home-cols">
-        <div>
-          <div class="section-head"><h2>Groups this week</h2><a class="link" href="#/create">${icon("plus")} New group</a></div>
+        <div class="home-main">
+          <div class="chips">
+            <button class="chip ${filter === "all" ? "active" : ""}" data-f="all">All</button>
+            <button class="chip ${filter === "today" ? "active" : ""}" data-f="today">Today</button>
+            <button class="chip ${filter === "week" ? "active" : ""}" data-f="week">This week</button>
+          </div>
+          <div class="section-head groups-head"><h2>Groups this week</h2><a class="link" href="#/create">${icon("plus")} New group</a></div>
           <div id="list" class="grid"></div>
         </div>
-        <div>
-          <div class="section-head"><h2><span class="live-dot"></span>Live activity</h2></div>
+        <aside class="home-side">
+          <div class="stats-strip">
+            <div class="stat"><b id="st-students">${live.students.toLocaleString()}</b><span>Students</span></div>
+            <div class="stat"><b id="st-groups">${live.groups}</b><span>Active groups</span></div>
+            <div class="stat"><b id="st-sessions">${live.sessions}</b><span>Sessions</span></div>
+          </div>
+          <div class="section-head live-head"><h2><span class="live-dot"></span>Live activity</h2></div>
           <div id="feed" class="feed"></div>
-        </div>
+        </aside>
       </div></div>`;
     const list = document.getElementById("list");
     const draw = () => {
@@ -265,6 +265,7 @@ const screens = {
         <span class="tag">${esc(g.course)}</span>
         <h1>${esc(g.title)}</h1>
       </div>
+      <div class="detail-grid"><div class="detail-left">
       <div class="info">
         <div class="info-row"><span class="ico-wrap">${icon("calendar")}</span><div><small>When</small><b>${esc(g.day)}, ${esc(g.timeRange)}</b></div></div>
         <div class="info-row"><span class="ico-wrap">${icon("pin")}</span><div><small>Where</small><b>${esc(g.venue)}</b></div></div>
@@ -273,6 +274,7 @@ const screens = {
       </div>
       ${(() => { const pin = [...(chats[g.id] || [])].reverse().find((m) => m.pinned); return pin && g.joined ? `<a class="pinned" href="#/chat/${g.id}">${icon("pin2")}<div><small>Latest update from ${esc(pin.from)}</small>${esc(pin.text.replace("📌 ", ""))}</div></a>` : ""; })()}
       <h2>About</h2><p class="muted">${esc(g.about)}</p>
+      </div><div class="detail-right">
       <div class="detail-side">
       <h2>Members (${list.length})</h2>
       <div class="member-list">${list.map((m, i) => `<div class="member">${avatar(m, i)} ${esc(m === demoUser.short ? "Erica A." : m)} ${m === g.host ? "<em>Host</em>" : ""}${m === demoUser.short ? "<em>You</em>" : ""}</div>`).join("")}</div>
@@ -284,7 +286,7 @@ const screens = {
               <button id="act" class="btn secondary">Leave group</button>`
           : `<button id="act" class="btn" ${full ? "disabled" : ""}>${full ? "Group is full" : "Join group"}</button><p class="muted center" style="margin:10px 0 0">Join to chat with members and get updates.</p>`}
       </div>
-    </div>`;
+    </div></div></div>`;
     const act = document.getElementById("act");
     if (act) act.onclick = () => {
       g.joined = !g.joined;
