@@ -10,30 +10,29 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="layout">
-    <aside id="sidebar" class="sidebar">
-      <div class="logo"><span class="logo-mark">S</span> StudyMate</div>
-      <nav class="side-links">
-        <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Find groups</a>
-        <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My groups</a>
-        <a href="#/create" data-tab="create"><span class="ico" data-i="plus"></span>Create group</a>
-        <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
-      </nav>
-      <div class="side-user">
-        <span class="avatar" style="background:#2E75B6">EA</span>
-        <div><b>Erica Ama Abakah</b><small>Demo account</small></div>
+  <div class="screen">
+    <!-- Top bar (laptop): same menu items as the phone's bottom menu -->
+    <header id="topbar" class="topbar">
+      <div class="topbar-inner">
+        <a class="logo" href="#/home"><span class="logo-mark">S</span> StudyMate</a>
+        <nav class="top-links">
+          <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Home</a>
+          <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My Groups</a>
+          <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
+        </nav>
+        <a class="top-avatar" href="#/profile" title="Erica Ama Abakah"><span class="avatar" style="background:#2E75B6">EA</span></a>
       </div>
-    </aside>
+    </header>
 
-    <div class="screen">
-      <main id="app"></main>
-      <nav id="nav" class="nav hidden">
-        <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Home</a>
-        <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My Groups</a>
-        <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
-      </nav>
-      <div id="toast" class="toast"></div>
-    </div>
+    <main id="app"></main>
+
+    <!-- Bottom menu (phone) -->
+    <nav id="nav" class="nav hidden">
+      <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Home</a>
+      <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My Groups</a>
+      <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
+    </nav>
+    <div id="toast" class="toast"></div>
   </div>
   <script src="app.js"></script>
 </body>

@@ -39,26 +39,31 @@ const AV = ["#2E75B6", "#7A4CC2", "#D9762B", "#2E9E6A", "#C2445B", "#1F8A99", "#
 const initials = (n) => n.replace("(you)", "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 const avatar = (n, i) => `<span class="avatar" style="background:${AV[(n.charCodeAt(0) + i) % AV.length]}">${initials(n)}</span>`;
 
+// ---------- Dates are worked out from today, so the demo is always current ----------
+function dayFrom(offset) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offset); return d; }
+function dayLabel(offset) { return dayFrom(offset).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", ""); }
+const OFFSET = { 1: 0, 2: 1, 3: 2, 5: 3, 6: 4, 4: -15 };
+
 // ---------- Demo data (same as the Figma screens) ----------
 const freshData = () => ({
   loggedIn: true,
   groups: [
-    { id: 1, course: "DCIT 303", title: "Networks Exam Prep", day: "Tue 9 Dec", time: "4:00 PM", timeRange: "4:00 – 6:00 PM", venue: "Balme Library, Room 2", max: 8, host: "Kofi M.", when: ["today", "week"], upcoming: true,
+    { id: 1, course: "DCIT 303", title: "Networks Exam Prep", day: dayLabel(0), time: "7:00 PM", timeRange: "7:00 – 9:00 PM", venue: "Balme Library, Room 2", max: 8, host: "Kofi M.", upcoming: true,
       about: "We will go through subnetting, the OSI model and past questions before the exam. Bring your NetAcad notes.",
       members: ["Kofi M.", "Ama K.", "Yaw D.", "Efua A.", "Kwame O."], joined: false },
-    { id: 2, course: "DCIT 313", title: "AI Agents Study Session", day: "Wed 10 Dec", time: "2:00 PM", timeRange: "2:00 – 4:00 PM", venue: "CS Lab 2", max: 6, host: "Adwoa B.", when: ["week"], upcoming: true,
+    { id: 2, course: "DCIT 313", title: "AI Agents Study Session", day: dayLabel(1), time: "2:00 PM", timeRange: "2:00 – 4:00 PM", venue: "CS Lab 2", max: 6, host: "Adwoa B.", upcoming: true,
       about: "Going over search algorithms and table-driven agents for Project 1.",
       members: ["Adwoa B.", "Kojo T.", "Erica A."], joined: true },
-    { id: 3, course: "DCIT 323", title: "Web Design Revision", day: "Thu 11 Dec", time: "6:00 PM", timeRange: "6:00 – 7:30 PM", venue: "Online (Zoom)", max: 10, host: "Akua S.", when: ["week"], upcoming: true,
+    { id: 3, course: "DCIT 323", title: "Web Design Revision", day: dayLabel(2), time: "6:00 PM", timeRange: "6:00 – 7:30 PM", venue: "Online (Zoom)", max: 10, host: "Akua S.", upcoming: true,
       about: "HTML, CSS and JavaScript revision with practice questions.",
       members: ["Akua S.", "Yaa P.", "Fiifi G.", "Nana A.", "Kofi B.", "Abena O.", "Selorm K."], joined: false },
-    { id: 5, course: "DCIT 301", title: "Operating Systems Past Questions", day: "Fri 12 Dec", time: "10:00 AM", timeRange: "10:00 AM – 12:00 PM", venue: "N Block, Room 5", max: 8, host: "Kwesi A.", when: ["week"], upcoming: true,
+    { id: 5, course: "DCIT 301", title: "Operating Systems Past Questions", day: dayLabel(3), time: "10:00 AM", timeRange: "10:00 AM – 12:00 PM", venue: "N Block, Room 5", max: 8, host: "Kwesi A.", upcoming: true,
       about: "Process scheduling, memory management and deadlocks. We'll solve past questions together.",
       members: ["Kwesi A.", "Mansa D.", "Ato F."], joined: false },
-    { id: 6, course: "DCIT 307", title: "Systems Analysis Group Review", day: "Sat 13 Dec", time: "11:00 AM", timeRange: "11:00 AM – 1:00 PM", venue: "Online (Google Meet)", max: 12, host: "Dela K.", when: ["week"], upcoming: true,
+    { id: 6, course: "DCIT 307", title: "Systems Analysis Group Review", day: dayLabel(4), time: "11:00 AM", timeRange: "11:00 AM – 1:00 PM", venue: "Online (Google Meet)", max: 12, host: "Dela K.", upcoming: true,
       about: "Reviewing data flow diagrams and use cases before the mini project submission.",
       members: ["Dela K.", "Afia S.", "Kobby M.", "Edem A.", "Naa O.", "Kwabena T.", "Sena L.", "Ekow B.", "Yayra G."], joined: false },
-    { id: 4, course: "DCIT 321", title: "Capstone Planning", day: "Mon 1 Dec", time: "3:00 PM", timeRange: "3:00 – 5:00 PM", venue: "CS Lab 1", max: 6, host: "Erica A.", when: [], upcoming: false,
+    { id: 4, course: "DCIT 321", title: "Capstone Planning", day: dayLabel(-15), time: "3:00 PM", timeRange: "3:00 – 5:00 PM", venue: "CS Lab 1", max: 6, host: "Erica A.", upcoming: false,
       about: "Planning the HostelHub capstone features and Figma designs.",
       members: ["Erica A.", "John B.", "Alvin A.", "Valerie M.", "Nana N.", "Vinyo N."], joined: true },
   ],
@@ -88,7 +93,7 @@ function card(g) {
   const shown = list.slice(0, 3);
   const pct = Math.round((list.length / g.max) * 100);
   return `<a class="card" style="${styleFor(g.course)}" href="#/group/${g.id}">
-    <div class="card-top"><span class="tag">${esc(g.course)}</span>${g.joined && g.upcoming ? `<span class="badge">Joined</span>` : ""}</div>
+    <div class="card-top"><span class="tag">${esc(g.course)}</span>${g.joined && g.upcoming ? `<span class="badge">Joined</span>` : pct >= 75 && g.upcoming ? `<span class="popular">🔥 Popular</span>` : ""}</div>
     <h3>${esc(g.title)}</h3>
     <div class="meta">${icon("calendar")} ${esc(g.day)} · ${esc(g.time)}</div>
     <div class="meta">${icon("pin")} ${esc(g.venue)}</div>
@@ -98,6 +103,48 @@ function card(g) {
     </div>
   </a>`;
 }
+
+
+// ---------- Simulated activity: lots of students using StudyMate ----------
+const NAMES = ["Kwame O.", "Abena M.", "Kofi A.", "Ama S.", "Yaw B.", "Akosua D.", "Kojo F.", "Efua T.", "Nana K.", "Adwoa P.", "Kwesi N.", "Esi R.", "Fiifi L.", "Akua G.", "Selorm D.", "Edem K.", "Mawuli A.", "Dzifa E.", "Ato Q.", "Naa A."];
+const ago = (sec) => (sec < 60 ? "just now" : sec < 3600 ? Math.floor(sec / 60) + " min ago" : Math.floor(sec / 3600) + " h ago");
+const live = {
+  online: 128, students: 1248, groups: 86, sessions: 214, refresh: null,
+  feed: [
+    { name: "Abena M.", text: "joined Web Design Revision", t: Date.now() - 2 * 60000 },
+    { name: "Kojo F.", text: "created DCIT 305 Database Tutorial", t: Date.now() - 6 * 60000 },
+    { name: "Esi R.", text: "joined Networks Exam Prep", t: Date.now() - 11 * 60000 },
+    { name: "Fiifi L.", text: "joined Systems Analysis Group Review", t: Date.now() - 18 * 60000 },
+    { name: "Akua G.", text: "joined AI Agents Study Session", t: Date.now() - 27 * 60000 },
+  ],
+};
+function drawFeed() {
+  const el = document.getElementById("feed");
+  if (!el) return;
+  el.innerHTML = live.feed.slice(0, 6).map((f, i) => `<div class="feed-item ${f.fresh && i === 0 ? "new" : ""}">${avatar(f.name, i)}<p><b>${esc(f.name)}</b> ${esc(f.text)}</p><small>${ago((Date.now() - f.t) / 1000)}</small></div>`).join("");
+  live.feed.forEach((f) => (f.fresh = false));
+}
+function updateStat(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const val = { online: live.online, "st-students": live.students.toLocaleString(), "st-groups": live.groups, "st-sessions": live.sessions }[id];
+  if (String(el.textContent) !== String(val)) { el.textContent = val; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+}
+function tick() {
+  live.online = Math.max(110, Math.min(160, live.online + Math.floor(Math.random() * 7) - 3));
+  const open = state.groups.filter((g) => g.upcoming && memberList(g).length < g.max - (g.joined ? 0 : 1));
+  if (open.length && Math.random() < 0.8) {
+    const g = open[Math.floor(Math.random() * open.length)];
+    const name = NAMES.filter((n) => !g.members.includes(n))[Math.floor(Math.random() * 10)] || "A student";
+    g.members.push(name);
+    live.feed.unshift({ name, text: "joined " + g.title, t: Date.now(), fresh: true });
+    live.sessions += Math.random() < 0.3 ? 1 : 0;
+    if (Math.random() < 0.4) live.students += 1;
+  }
+  live.feed = live.feed.slice(0, 12);
+  if (live.refresh && location.hash.replace("#/", "").split("/")[0] in { "": 1, home: 1 }) live.refresh();
+}
+setInterval(tick, 6000);
 
 // ---------- Screens (same order as Figma) ----------
 const screens = {
@@ -124,31 +171,47 @@ const screens = {
   home() {
     app.innerHTML = `<div class="page"><div class="hero">
         <div class="hero-top">
-          <div><p class="hi">Hi ${demoUser.first} 👋</p><h1>Find a study group</h1></div>
+          <div><p class="hi">Hi ${demoUser.first} 👋</p><h1>Find a study group</h1>
+            <span class="online"><i></i><span id="online">${live.online}</span> students online now</span></div>
           <a class="bell" href="#/mine" aria-label="Reminders">${icon("bell")}<span class="dot"></span></a>
         </div>
       </div>
       <label class="search">${icon("search")}<input id="search" placeholder="Course code, e.g. DCIT 303" value="${esc(query)}"></label>
+      <div class="stats-strip">
+        <div class="stat"><b id="st-students">${live.students.toLocaleString()}</b><span>Students</span></div>
+        <div class="stat"><b id="st-groups">${live.groups}</b><span>Active groups</span></div>
+        <div class="stat"><b id="st-sessions">${live.sessions}</b><span>Sessions</span></div>
+      </div>
       <div class="chips">
         <button class="chip ${filter === "all" ? "active" : ""}" data-f="all">All</button>
         <button class="chip ${filter === "today" ? "active" : ""}" data-f="today">Today</button>
         <button class="chip ${filter === "week" ? "active" : ""}" data-f="week">This week</button>
       </div>
-      <div class="section-head"><h2>Groups this week</h2><a class="link" href="#/create">${icon("plus")} New group</a></div>
-      <div id="list" class="grid"></div></div>`;
+      <div class="home-cols">
+        <div>
+          <div class="section-head"><h2>Groups this week</h2><a class="link" href="#/create">${icon("plus")} New group</a></div>
+          <div id="list" class="grid"></div>
+        </div>
+        <div>
+          <div class="section-head"><h2><span class="live-dot"></span>Live activity</h2></div>
+          <div id="feed" class="feed"></div>
+        </div>
+      </div></div>`;
     const list = document.getElementById("list");
     const draw = () => {
       query = document.getElementById("search").value;
       const term = query.trim().toLowerCase().replace(/\s+/g, "");
       const found = state.groups
         .filter((g) => g.upcoming)
-        .filter((g) => filter === "all" || g.when.includes(filter))
+        .filter((g) => filter === "all" || (filter === "today" ? (OFFSET[g.id] ?? 1) === 0 : (OFFSET[g.id] ?? 1) < 7))
         .filter((g) => !term || (g.course + g.title).toLowerCase().replace(/\s+/g, "").includes(term));
       list.innerHTML = found.length ? found.map(card).join("") : `<p class="empty">No groups found.<br><a class="link" href="#/create">Create one</a></p>`;
     };
     document.getElementById("search").oninput = draw;
     document.querySelectorAll(".chip").forEach((c) => (c.onclick = () => { filter = c.dataset.f; render(false); }));
     draw();
+    drawFeed();
+    live.refresh = () => { draw(); drawFeed(); ["online", "st-students", "st-groups", "st-sessions"].forEach(updateStat); };
   },
 
   // 3 · Group Details
@@ -157,13 +220,12 @@ const screens = {
     if (!g) { location.hash = "#/home"; return; }
     const list = memberList(g);
     const full = !g.joined && list.length >= g.max;
-    app.innerHTML = `<div class="page" style="${styleFor(g.course)}">
+    app.innerHTML = `<div class="page medium" style="${styleFor(g.course)}">
       <div class="detail-hero">
         <a class="back" href="javascript:history.back()">${icon("back")} Back</a><br>
         <span class="tag">${esc(g.course)}</span>
         <h1>${esc(g.title)}</h1>
       </div>
-      <div class="detail-body"><div>
       <div class="info">
         <div class="info-row"><span class="ico-wrap">${icon("calendar")}</span><div><small>When</small><b>${esc(g.day)}, ${esc(g.timeRange)}</b></div></div>
         <div class="info-row"><span class="ico-wrap">${icon("pin")}</span><div><small>Where</small><b>${esc(g.venue)}</b></div></div>
@@ -171,15 +233,16 @@ const screens = {
         <div class="info-row"><span class="ico-wrap">${icon("user")}</span><div><small>Host</small><b>${esc(g.host)}</b></div></div>
       </div>
       <h2>About</h2><p class="muted">${esc(g.about)}</p>
-      </div><div class="detail-side">
+      <div class="detail-side">
       <h2>Members (${list.length})</h2>
       <div class="member-list">${list.map((m, i) => `<div class="member">${avatar(m, i)} ${esc(m === demoUser.short ? "Erica A." : m)} ${m === g.host ? "<em>Host</em>" : ""}${m === demoUser.short ? "<em>You</em>" : ""}</div>`).join("")}</div>
+      </div>
       <div class="bottom-action">
         ${!g.upcoming ? `<p class="muted center">This session has ended.</p>`
           : g.joined ? `<p class="joined-note">${icon("check")} You're in! Reminder set for 1 hour before.</p><button id="act" class="btn secondary">Leave group</button>`
           : `<button id="act" class="btn" ${full ? "disabled" : ""}>${full ? "Group is full" : "Join group"}</button>`}
       </div>
-    </div></div></div>`;
+    </div>`;
     const act = document.getElementById("act");
     if (act) act.onclick = () => {
       g.joined = !g.joined;
@@ -195,7 +258,7 @@ const screens = {
         <label for="course">Course code</label><div class="field">${icon("book")}<input id="course" placeholder="e.g. DCIT 303" required></div>
         <label for="title">Group name</label><input id="title" placeholder="e.g. Networks Exam Prep" required>
         <div class="row">
-          <div><label for="date">Date</label><input id="date" type="date" required></div>
+          <div><label for="date">Date</label><input id="date" type="date" min="${dayFrom(0).toISOString().slice(0,10)}" value="${dayFrom(1).toISOString().slice(0,10)}" required></div>
           <div><label for="time">Time</label><input id="time" type="time" required></div>
         </div>
         <label for="venue">Venue</label><div class="field">${icon("pin")}<input id="venue" placeholder="e.g. Balme Library, Room 2" required></div>
@@ -209,9 +272,10 @@ const screens = {
       const day = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
       const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
       const id = Math.max(...state.groups.map((g) => g.id)) + 1;
+      const today = dayFrom(0); OFFSET[id] = Math.round((new Date(v("date") + "T00:00") - today) / 86400000);
       state.groups.unshift({
         id, course: v("course").toUpperCase(), title: v("title"), day, time, timeRange: time, venue: v("venue"),
-        max: Number(v("max")), host: demoUser.short, when: ["week"], upcoming: true,
+        max: Number(v("max")), host: demoUser.short, upcoming: true,
         about: "New study group created by Erica.", members: [demoUser.short], joined: true,
       });
       location.hash = "#/group/" + id;
@@ -224,7 +288,7 @@ const screens = {
     const upcoming = state.groups.filter((g) => g.joined && g.upcoming);
     const past = state.groups.filter((g) => g.joined && !g.upcoming);
     const [next, ...rest] = upcoming;
-    app.innerHTML = `<div class="page"><div class="pad-top"><h1>My groups</h1><p class="muted">${upcoming.length} upcoming session${upcoming.length === 1 ? "" : "s"}</p></div>
+    app.innerHTML = `<div class="page medium"><div class="pad-top"><h1>My groups</h1><p class="muted">${upcoming.length} upcoming session${upcoming.length === 1 ? "" : "s"}</p></div>
       ${next ? `<h2>Next up</h2>
         <a class="next-up" href="#/group/${next.id}">
           <small>${esc(next.course)}</small>
@@ -264,9 +328,10 @@ function render(animate = true) {
   let show = screens[page] ? page : "home";
   if (!state.loggedIn && show !== "login") show = "login";
   nav.classList.toggle("hidden", show === "login" || show === "group");
-  document.querySelector(".layout").classList.toggle("no-side", show === "login");
+  live.refresh = null;
+  document.getElementById("topbar").classList.toggle("hidden", show === "login");
   nav.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show || (show === "create" && a.dataset.tab === "home")));
-  document.querySelectorAll(".side-links a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show || (show === "group" && a.dataset.tab === "home")));
+  document.querySelectorAll(".top-links a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show || ((show === "group" || show === "create") && a.dataset.tab === "home")));
   const scroll = app.scrollTop;
   screens[show](id);
   if (animate) {
