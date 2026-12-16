@@ -31,6 +31,7 @@ const COURSE = {
   "DCIT 323": ["#D9762B", "#FCEEE3"],
   "DCIT 321": ["#2E9E6A", "#E3F5EC"],
   "DCIT 301": ["#C2445B", "#FBE7EB"],
+  "DCIT 307": ["#1F8A99", "#E1F3F5"],
 };
 const colours = (course) => COURSE[course] || ["#1F8A99", "#E1F3F5"];
 const styleFor = (course) => { const [c, bg] = colours(course); return `--c:${c};--cbg:${bg}`; };
@@ -51,6 +52,12 @@ const freshData = () => ({
     { id: 3, course: "DCIT 323", title: "Web Design Revision", day: "Thu 11 Dec", time: "6:00 PM", timeRange: "6:00 – 7:30 PM", venue: "Online (Zoom)", max: 10, host: "Akua S.", when: ["week"], upcoming: true,
       about: "HTML, CSS and JavaScript revision with practice questions.",
       members: ["Akua S.", "Yaa P.", "Fiifi G.", "Nana A.", "Kofi B.", "Abena O.", "Selorm K."], joined: false },
+    { id: 5, course: "DCIT 301", title: "Operating Systems Past Questions", day: "Fri 12 Dec", time: "10:00 AM", timeRange: "10:00 AM – 12:00 PM", venue: "N Block, Room 5", max: 8, host: "Kwesi A.", when: ["week"], upcoming: true,
+      about: "Process scheduling, memory management and deadlocks. We'll solve past questions together.",
+      members: ["Kwesi A.", "Mansa D.", "Ato F."], joined: false },
+    { id: 6, course: "DCIT 307", title: "Systems Analysis Group Review", day: "Sat 13 Dec", time: "11:00 AM", timeRange: "11:00 AM – 1:00 PM", venue: "Online (Google Meet)", max: 12, host: "Dela K.", when: ["week"], upcoming: true,
+      about: "Reviewing data flow diagrams and use cases before the mini project submission.",
+      members: ["Dela K.", "Afia S.", "Kobby M.", "Edem A.", "Naa O.", "Kwabena T.", "Sena L.", "Ekow B.", "Yayra G."], joined: false },
     { id: 4, course: "DCIT 321", title: "Capstone Planning", day: "Mon 1 Dec", time: "3:00 PM", timeRange: "3:00 – 5:00 PM", venue: "CS Lab 1", max: 6, host: "Erica A.", when: [], upcoming: false,
       about: "Planning the HostelHub capstone features and Figma designs.",
       members: ["Erica A.", "John B.", "Alvin A.", "Valerie M.", "Nana N.", "Vinyo N."], joined: true },
@@ -96,7 +103,7 @@ function card(g) {
 const screens = {
   // 1 · Login
   login() {
-    app.innerHTML = `<div class="login">
+    app.innerHTML = `<div class="login-wrap"><div class="login">
       <div class="logo"><span class="logo-mark">S</span> StudyMate</div>
       <p class="tagline">Find people to study with on campus</p>
       <form id="loginForm">
@@ -107,7 +114,7 @@ const screens = {
         <button class="btn" type="submit">Log in</button>
       </form>
       <p class="center" style="margin-top:18px"><a class="link" href="#/home" id="signup">New here? Create an account</a></p>
-    </div>`;
+    </div></div>`;
     const enter = (e) => { e.preventDefault(); state.loggedIn = true; location.hash = "#/home"; toast("Welcome back, " + demoUser.first + "!"); };
     document.getElementById("loginForm").onsubmit = enter;
     document.getElementById("signup").onclick = enter;
@@ -115,7 +122,7 @@ const screens = {
 
   // 2 · Home / Search
   home() {
-    app.innerHTML = `<div class="hero">
+    app.innerHTML = `<div class="page"><div class="hero">
         <div class="hero-top">
           <div><p class="hi">Hi ${demoUser.first} 👋</p><h1>Find a study group</h1></div>
           <a class="bell" href="#/mine" aria-label="Reminders">${icon("bell")}<span class="dot"></span></a>
@@ -128,7 +135,7 @@ const screens = {
         <button class="chip ${filter === "week" ? "active" : ""}" data-f="week">This week</button>
       </div>
       <div class="section-head"><h2>Groups this week</h2><a class="link" href="#/create">${icon("plus")} New group</a></div>
-      <div id="list"></div>`;
+      <div id="list" class="grid"></div></div>`;
     const list = document.getElementById("list");
     const draw = () => {
       query = document.getElementById("search").value;
@@ -150,12 +157,13 @@ const screens = {
     if (!g) { location.hash = "#/home"; return; }
     const list = memberList(g);
     const full = !g.joined && list.length >= g.max;
-    app.innerHTML = `<div style="${styleFor(g.course)}">
+    app.innerHTML = `<div class="page" style="${styleFor(g.course)}">
       <div class="detail-hero">
         <a class="back" href="javascript:history.back()">${icon("back")} Back</a><br>
         <span class="tag">${esc(g.course)}</span>
         <h1>${esc(g.title)}</h1>
       </div>
+      <div class="detail-body"><div>
       <div class="info">
         <div class="info-row"><span class="ico-wrap">${icon("calendar")}</span><div><small>When</small><b>${esc(g.day)}, ${esc(g.timeRange)}</b></div></div>
         <div class="info-row"><span class="ico-wrap">${icon("pin")}</span><div><small>Where</small><b>${esc(g.venue)}</b></div></div>
@@ -163,6 +171,7 @@ const screens = {
         <div class="info-row"><span class="ico-wrap">${icon("user")}</span><div><small>Host</small><b>${esc(g.host)}</b></div></div>
       </div>
       <h2>About</h2><p class="muted">${esc(g.about)}</p>
+      </div><div class="detail-side">
       <h2>Members (${list.length})</h2>
       <div class="member-list">${list.map((m, i) => `<div class="member">${avatar(m, i)} ${esc(m === demoUser.short ? "Erica A." : m)} ${m === g.host ? "<em>Host</em>" : ""}${m === demoUser.short ? "<em>You</em>" : ""}</div>`).join("")}</div>
       <div class="bottom-action">
@@ -170,7 +179,7 @@ const screens = {
           : g.joined ? `<p class="joined-note">${icon("check")} You're in! Reminder set for 1 hour before.</p><button id="act" class="btn secondary">Leave group</button>`
           : `<button id="act" class="btn" ${full ? "disabled" : ""}>${full ? "Group is full" : "Join group"}</button>`}
       </div>
-    </div>`;
+    </div></div></div>`;
     const act = document.getElementById("act");
     if (act) act.onclick = () => {
       g.joined = !g.joined;
@@ -181,7 +190,7 @@ const screens = {
 
   // 4 · Create Group
   create() {
-    app.innerHTML = `<div class="pad-top"><h1>Create a group</h1><p class="muted">Set up a study session for your course mates.</p></div>
+    app.innerHTML = `<div class="page narrow"><div class="pad-top"><h1>Create a group</h1><p class="muted">Set up a study session for your course mates.</p></div>
       <form id="createForm">
         <label for="course">Course code</label><div class="field">${icon("book")}<input id="course" placeholder="e.g. DCIT 303" required></div>
         <label for="title">Group name</label><input id="title" placeholder="e.g. Networks Exam Prep" required>
@@ -192,7 +201,7 @@ const screens = {
         <label for="venue">Venue</label><div class="field">${icon("pin")}<input id="venue" placeholder="e.g. Balme Library, Room 2" required></div>
         <label for="max">Maximum members</label><div class="field">${icon("users")}<input id="max" type="number" min="2" max="50" value="8" required></div>
         <button class="btn" type="submit">${icon("plus")} Create group</button>
-      </form>`;
+      </form></div>`;
     document.getElementById("createForm").onsubmit = (e) => {
       e.preventDefault();
       const v = (k) => document.getElementById(k).value.trim();
@@ -215,7 +224,7 @@ const screens = {
     const upcoming = state.groups.filter((g) => g.joined && g.upcoming);
     const past = state.groups.filter((g) => g.joined && !g.upcoming);
     const [next, ...rest] = upcoming;
-    app.innerHTML = `<div class="pad-top"><h1>My groups</h1><p class="muted">${upcoming.length} upcoming session${upcoming.length === 1 ? "" : "s"}</p></div>
+    app.innerHTML = `<div class="page"><div class="pad-top"><h1>My groups</h1><p class="muted">${upcoming.length} upcoming session${upcoming.length === 1 ? "" : "s"}</p></div>
       ${next ? `<h2>Next up</h2>
         <a class="next-up" href="#/group/${next.id}">
           <small>${esc(next.course)}</small>
@@ -224,15 +233,15 @@ const screens = {
           <div class="meta">${icon("pin")} ${esc(next.venue)}</div>
           <div class="reminder">${icon("bell")} Reminder set for 1 hour before</div>
         </a>` : `<p class="empty">No upcoming groups.<br><a class="link" href="#/home">Find one</a></p>`}
-      ${rest.length ? `<h2>Upcoming</h2>` + rest.map((g) => card(g) + `<p class="note">${icon("bell")} Reminder set for 1 hour before</p>`).join("") : ""}
-      ${past.length ? `<h2>Past</h2><div class="past">` + past.map(card).join("") + `</div>` : ""}`;
+      ${rest.length ? `<h2>Upcoming</h2><div class="grid">` + rest.map((g) => card(g) + `<p class="note">${icon("bell")} Reminder set for 1 hour before</p>`).join("") + `</div>` : ""}
+      ${past.length ? `<h2>Past</h2><div class="past grid">` + past.map(card).join("") + `</div>` : ""}</div>`;
   },
 
   // Profile (bottom menu)
   profile() {
     const joined = state.groups.filter((g) => g.joined);
     const courses = new Set(joined.map((g) => g.course)).size;
-    app.innerHTML = `<div class="pad-top"><h1>Profile</h1></div>
+    app.innerHTML = `<div class="page narrow"><div class="pad-top"><h1>Profile</h1></div>
       <div class="profile-card">
         ${avatar(demoUser.name, 0)}
         <h3>${demoUser.name}</h3>
@@ -244,7 +253,7 @@ const screens = {
         </div>
       </div>
       <button id="out" class="btn secondary">Log out</button>
-      <p class="muted center" style="margin-top:24px">StudyMate demo · UG Project Management Group 03</p>`;
+      <p class="muted center" style="margin-top:24px">StudyMate demo · UG Project Management Group 03</p></div>`;
     document.getElementById("out").onclick = () => { state.loggedIn = false; location.hash = "#/login"; };
   },
 };
@@ -255,7 +264,9 @@ function render(animate = true) {
   let show = screens[page] ? page : "home";
   if (!state.loggedIn && show !== "login") show = "login";
   nav.classList.toggle("hidden", show === "login" || show === "group");
+  document.querySelector(".layout").classList.toggle("no-side", show === "login");
   nav.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show || (show === "create" && a.dataset.tab === "home")));
+  document.querySelectorAll(".side-links a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show || (show === "group" && a.dataset.tab === "home")));
   const scroll = app.scrollTop;
   screens[show](id);
   if (animate) {

@@ -10,29 +10,29 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="stage">
-    <aside class="pitch">
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
       <div class="logo"><span class="logo-mark">S</span> StudyMate</div>
-      <h1 class="pitch-title">Never study alone again.</h1>
-      <p class="pitch-text">StudyMate helps University of Ghana students find, join and create study groups for their courses, all in one place.</p>
-      <ul class="pitch-list">
-        <li><span>🔎</span> Search groups by course code</li>
-        <li><span>👥</span> Join in one tap or start your own</li>
-        <li><span>⏰</span> Get a reminder before every session</li>
-      </ul>
-      <p class="pitch-credit">UG Project Management · Group 03 · Live demo</p>
+      <nav class="side-links">
+        <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Find groups</a>
+        <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My groups</a>
+        <a href="#/create" data-tab="create"><span class="ico" data-i="plus"></span>Create group</a>
+        <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
+      </nav>
+      <div class="side-user">
+        <span class="avatar" style="background:#2E75B6">EA</span>
+        <div><b>Erica Ama Abakah</b><small>Demo account</small></div>
+      </div>
     </aside>
 
-    <div class="phone">
-      <div class="screen">
-        <main id="app"></main>
-        <nav id="nav" class="nav hidden">
-          <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Home</a>
-          <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My Groups</a>
-          <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
-        </nav>
-        <div id="toast" class="toast"></div>
-      </div>
+    <div class="screen">
+      <main id="app"></main>
+      <nav id="nav" class="nav hidden">
+        <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Home</a>
+        <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My Groups</a>
+        <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
+      </nav>
+      <div id="toast" class="toast"></div>
     </div>
   </div>
   <script src="app.js"></script>
