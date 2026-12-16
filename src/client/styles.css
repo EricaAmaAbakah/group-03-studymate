@@ -476,7 +476,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--primary); }
   .detail-right .detail-side { margin-top: 20px; }
   .detail-left .info { margin: -24px 20px 0; }
   .detail-hero { padding-bottom: 36px; }
-  .member-list { max-height: 190px; overflow-y: auto; }
+  .member-list { max-height: 270px; overflow-y: auto; }
   .chat-page .msgs { min-height: 0; }
 }
 
