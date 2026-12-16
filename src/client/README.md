@@ -1,11 +1,11 @@
-# Front end
+# Front end (presentation demo)
 
-The StudyMate website: plain HTML, CSS and JavaScript, built from the Figma screens.
+The StudyMate demo website, built from the Figma screens with plain HTML, CSS and JavaScript.
 
-- `index.html` – page shell and bottom menu
-- `styles.css` – mobile-first styles
-- `app.js` – screens (login, home/search, group details, create group, my groups, profile)
+- A demo user (Erica) is already logged in. No real accounts are needed.
+- All data is demo data kept in memory, so the site starts fresh every time it's opened or refreshed.
+- Screens: Login, Home / Search, Group Details, Create Group, My Groups (plus Profile).
 
-For now, data is saved in the browser (localStorage) with some sample groups. It will move to the back end in `src/server` later.
+**Suggested demo flow:** Home → search "DCIT 303" → open *Networks Exam Prep* → Join group → My Groups → + New group → Profile → Log out → Log in.
 
-To try it locally, just open `index.html` in a browser.
+Files: `index.html` (page shell and bottom menu), `styles.css` (mobile-first styles), `app.js` (screens and demo data).

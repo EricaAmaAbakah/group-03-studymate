@@ -139,3 +139,18 @@ input:focus, textarea:focus { outline: 2px solid var(--primary); border-color: t
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
+/* Demo additions */
+.center { text-align: center; }
+.login .center { margin-top: 18px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; }
+.section-head h2 { margin: 0 0 10px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.bottom-action {
+  position: sticky;
+  bottom: 0;
+  margin: 24px -20px 0;
+  padding: 12px 20px 20px;
+  background: var(--bg);
+}
+.bottom-action .btn { margin-top: 8px; }
