@@ -5,15 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2E75B6">
   <title>StudyMate – Find a study group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main id="app"></main>
-  <nav id="nav" class="nav hidden">
-    <a href="#/home" data-tab="home">Home</a>
-    <a href="#/mine" data-tab="mine">My Groups</a>
-    <a href="#/profile" data-tab="profile">Profile</a>
-  </nav>
+  <div class="stage">
+    <aside class="pitch">
+      <div class="logo"><span class="logo-mark">S</span> StudyMate</div>
+      <h1 class="pitch-title">Never study alone again.</h1>
+      <p class="pitch-text">StudyMate helps University of Ghana students find, join and create study groups for their courses, all in one place.</p>
+      <ul class="pitch-list">
+        <li><span>🔎</span> Search groups by course code</li>
+        <li><span>👥</span> Join in one tap or start your own</li>
+        <li><span>⏰</span> Get a reminder before every session</li>
+      </ul>
+      <p class="pitch-credit">UG Project Management · Group 03 · Live demo</p>
+    </aside>
+
+    <div class="phone">
+      <div class="screen">
+        <main id="app"></main>
+        <nav id="nav" class="nav hidden">
+          <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Home</a>
+          <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My Groups</a>
+          <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
+        </nav>
+        <div id="toast" class="toast"></div>
+      </div>
+    </div>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
