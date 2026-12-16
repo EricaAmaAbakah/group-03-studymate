@@ -56,9 +56,9 @@ function inFilter(g) {
 // ---------- Screens ----------
 const screens = {
   login() {
-    app.innerHTML = `<div class="login">
+    app.innerHTML = `<a class="link" href="#/home">← Back to groups</a><div class="login">
       <p class="brand">StudyMate</p>
-      <p class="muted">Find people to study with on campus</p>
+      <p class="muted">Log in to join groups, create your own and get reminders</p>
       <form id="loginForm">
         <label for="email">University email</label>
         <input id="email" type="email" placeholder="you@st.ug.edu.gh" required>
@@ -80,13 +80,15 @@ const screens = {
       }
       state.user = { email, name };
       save();
-      location.hash = "#/home";
+      const next = sessionStorage.getItem("next") || "#/home";
+      sessionStorage.removeItem("next");
+      location.hash = next;
     };
   },
 
   home() {
     const q = (sessionStorage.getItem("q") || "");
-    app.innerHTML = `<p class="muted">Hi ${esc(state.user.name.split(" ")[0])},</p>
+    app.innerHTML = `<p class="muted">${state.user ? "Hi " + esc(state.user.name.split(" ")[0]) + "," : "Welcome to StudyMate"}</p>
       <h1>Find a study group</h1>
       <label for="search">Search</label>
       <input id="search" placeholder="Course code, e.g. DCIT 303" value="${esc(q)}">
@@ -116,8 +118,8 @@ const screens = {
   group(id) {
     const g = state.groups.find((x) => x.id === Number(id));
     if (!g) { location.hash = "#/home"; return; }
-    const me = state.user.name;
-    const joined = g.members.includes(me);
+    const me = state.user ? state.user.name : null;
+    const joined = !!me && g.members.includes(me);
     const full = g.members.length >= g.max;
     app.innerHTML = `<a class="link" href="#/home">← Back</a>
       <p style="margin-top:16px"><span class="tag">${esc(g.course)}</span></p>
@@ -134,6 +136,7 @@ const screens = {
         ? `<p class="muted">You're in this group. We'll remind you 1 hour before it starts.</p><button id="act" class="btn secondary">Leave group</button>`
         : `<button id="act" class="btn" ${full ? "disabled style='opacity:.5'" : ""}>${full ? "Group is full" : "Join group"}</button>`}`;
     document.getElementById("act").onclick = () => {
+      if (!me) { needLogin("#/group/" + id); return; }
       if (joined) {
         g.members = g.members.filter((m) => m !== me);
         state.joined = state.joined.filter((j) => j !== g.id);
@@ -197,11 +200,16 @@ const screens = {
 };
 
 // ---------- Router ----------
+function needLogin(next) {
+  sessionStorage.setItem("next", next);
+  location.hash = "#/login";
+}
+
 function route() {
   const [, page, id] = (location.hash || "#/home").split("/");
-  if (!state.user && page !== "login") { location.hash = "#/login"; return; }
-  if (state.user && page === "login") { location.hash = "#/home"; return; }
   const show = screens[page] ? page : "home";
+  if (!state.user && ["create", "mine", "profile"].includes(show)) { needLogin("#/" + show); return; }
+  if (state.user && show === "login") { location.hash = "#/home"; return; }
   nav.classList.toggle("hidden", show === "login" || show === "group");
   nav.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show));
   window.scrollTo(0, 0);
