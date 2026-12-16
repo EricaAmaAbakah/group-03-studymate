@@ -432,7 +432,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
 /* ---------- Laptop: wide, short screens ---------- */
 @media (min-width: 900px) {
-  .topbar-inner { max-width: 1320px; height: 58px; }
+  .topbar-inner { max-width: 1384px; height: 58px; padding: 0 32px; }
   main { padding: 0 32px 32px; }
   .page.wide { max-width: 1320px; }
   .hero { margin: 20px 0 0; padding: 22px 28px; border-radius: 20px; display: flex; align-items: center; gap: 28px; }
