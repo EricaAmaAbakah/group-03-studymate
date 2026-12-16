@@ -4,6 +4,8 @@ A mobile-friendly web app that helps University of Ghana students find and join 
 
 **UG Project Management – Group 03**
 
+**Live site:** https://studymate-group3.onrender.com
+
 ## The problem
 
 Finding people to study with is hard. Study groups are scattered across WhatsApp chats and notice boards, so many students end up studying alone or miss sessions.
