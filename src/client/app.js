@@ -19,6 +19,9 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+  chat: '<path d="M4 5.5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+  send: '<path d="M4 12 20 4l-6 16-3-7z"/>',
+  pin2: '<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 16v4"/>',
   book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>',
 };
 const icon = (n) => `<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg></span>`;
@@ -51,7 +54,7 @@ const freshData = () => ({
     { id: 1, course: "DCIT 303", title: "Networks Exam Prep", day: dayLabel(0), time: "7:00 PM", timeRange: "7:00 – 9:00 PM", venue: "Balme Library, Room 2", max: 8, host: "Kofi M.", upcoming: true,
       about: "We will go through subnetting, the OSI model and past questions before the exam. Bring your NetAcad notes.",
       members: ["Kofi M.", "Ama K.", "Yaw D.", "Efua A.", "Kwame O."], joined: false },
-    { id: 2, course: "DCIT 313", title: "AI Agents Study Session", day: dayLabel(1), time: "2:00 PM", timeRange: "2:00 – 4:00 PM", venue: "CS Lab 2", max: 6, host: "Adwoa B.", upcoming: true,
+    { id: 2, course: "DCIT 313", title: "AI Agents Study Session", day: dayLabel(1), time: "2:00 PM", timeRange: "2:00 – 4:00 PM", venue: "CS Lab 3", max: 6, host: "Adwoa B.", upcoming: true,
       about: "Going over search algorithms and table-driven agents for Project 1.",
       members: ["Adwoa B.", "Kojo T.", "Erica A."], joined: true },
     { id: 3, course: "DCIT 323", title: "Web Design Revision", day: dayLabel(2), time: "6:00 PM", timeRange: "6:00 – 7:30 PM", venue: "Online (Zoom)", max: 10, host: "Akua S.", upcoming: true,
@@ -146,6 +149,42 @@ function tick() {
 }
 setInterval(tick, 6000);
 
+
+// ---------- Group chats (demo messages) ----------
+const minsAgo = (m) => Date.now() - m * 60000;
+const chats = {
+  1: [
+    { from: "Kofi M.", text: "Hi everyone 👋 Welcome to Networks Exam Prep. We'll start with subnetting.", t: minsAgo(240) },
+    { from: "Kofi M.", text: "📌 Update: we're now meeting at 7:00 PM instead of 4:00 PM, same room.", t: minsAgo(95), pinned: true },
+    { from: "Ama K.", text: "Thanks for the update! I'll be there.", t: minsAgo(90) },
+    { from: "Yaw D.", text: "Can someone bring the past question booklet? Mine is with a friend 😅", t: minsAgo(40) },
+    { from: "Efua A.", text: "I have it, I'll bring it.", t: minsAgo(35) },
+    { from: "Kwame O.", text: "Sorry guys, I can't make it today. Please share notes after 🙏", t: minsAgo(12) },
+  ],
+  2: [
+    { from: "Adwoa B.", text: "📌 Venue change: CS Lab 2 is booked, so we're moving to CS Lab 3.", t: minsAgo(300), pinned: true },
+    { from: "Kojo T.", text: "Noted 👍", t: minsAgo(290) },
+    { from: "Erica A.", text: "Okay, see you all there!", t: minsAgo(280) },
+    { from: "Adwoa B.", text: "Please read the chapter on table-driven agents before we meet.", t: minsAgo(60) },
+  ],
+  3: [
+    { from: "Akua S.", text: "Zoom link will be shared 10 minutes before we start.", t: minsAgo(180), pinned: true },
+    { from: "Fiifi G.", text: "Will we cover CSS grid too?", t: minsAgo(70) },
+    { from: "Akua S.", text: "Yes, grid and flexbox 👍", t: minsAgo(65) },
+  ],
+  4: [
+    { from: "Erica A.", text: "Thanks everyone, great session today! Figma designs are done ✅", t: minsAgo(60 * 24 * 15) },
+    { from: "John B.", text: "Nice work 🔥", t: minsAgo(60 * 24 * 15 - 5) },
+  ],
+  5: [{ from: "Kwesi A.", text: "Bring your laptops, we'll try scheduling questions.", t: minsAgo(50) }],
+  6: [{ from: "Dela K.", text: "We'll use Google Meet. Link coming soon.", t: minsAgo(30), pinned: true }],
+};
+const REPLIES = ["Okay, thanks for letting us know!", "No problem 👍", "Got it, thanks!", "Alright, see you!", "Thanks for the update 🙏"];
+const LATE_REPLIES = ["No worries, we'll share the notes after 📚", "Okay, take care! We'll fill you in.", "No problem, catch you next time 👍"];
+const clock = (t) => new Date(t).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+const whenLabel = (t) => { const d = (Date.now() - t) / 86400000; return d < 1 ? clock(t) : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + clock(t); };
+function lastMsg(id) { const c = chats[id] || []; return c[c.length - 1]; }
+
 // ---------- Screens (same order as Figma) ----------
 const screens = {
   // 1 · Login
@@ -232,15 +271,18 @@ const screens = {
         <div class="info-row"><span class="ico-wrap">${icon("users")}</span><div><small>Members</small><b>${list.length} of ${g.max} joined</b></div></div>
         <div class="info-row"><span class="ico-wrap">${icon("user")}</span><div><small>Host</small><b>${esc(g.host)}</b></div></div>
       </div>
+      ${(() => { const pin = [...(chats[g.id] || [])].reverse().find((m) => m.pinned); return pin && g.joined ? `<a class="pinned" href="#/chat/${g.id}">${icon("pin2")}<div><small>Latest update from ${esc(pin.from)}</small>${esc(pin.text.replace("📌 ", ""))}</div></a>` : ""; })()}
       <h2>About</h2><p class="muted">${esc(g.about)}</p>
       <div class="detail-side">
       <h2>Members (${list.length})</h2>
       <div class="member-list">${list.map((m, i) => `<div class="member">${avatar(m, i)} ${esc(m === demoUser.short ? "Erica A." : m)} ${m === g.host ? "<em>Host</em>" : ""}${m === demoUser.short ? "<em>You</em>" : ""}</div>`).join("")}</div>
       </div>
       <div class="bottom-action">
-        ${!g.upcoming ? `<p class="muted center">This session has ended.</p>`
-          : g.joined ? `<p class="joined-note">${icon("check")} You're in! Reminder set for 1 hour before.</p><button id="act" class="btn secondary">Leave group</button>`
-          : `<button id="act" class="btn" ${full ? "disabled" : ""}>${full ? "Group is full" : "Join group"}</button>`}
+        ${!g.upcoming ? `<p class="muted center">This session has ended.</p>${g.joined ? `<a class="btn secondary" href="#/chat/${g.id}">${icon("chat")} View group chat</a>` : ""}`
+          : g.joined ? `<p class="joined-note">${icon("check")} You're in! Reminder set for 1 hour before.</p>
+              <a class="btn chat-btn" href="#/chat/${g.id}">${icon("chat")} Open group chat <span class="count">${(chats[g.id] || []).length}</span></a>
+              <button id="act" class="btn secondary">Leave group</button>`
+          : `<button id="act" class="btn" ${full ? "disabled" : ""}>${full ? "Group is full" : "Join group"}</button><p class="muted center" style="margin:10px 0 0">Join to chat with members and get updates.</p>`}
       </div>
     </div>`;
     const act = document.getElementById("act");
@@ -296,9 +338,74 @@ const screens = {
           <div class="meta">${icon("calendar")} ${esc(next.day)} · ${esc(next.time)}</div>
           <div class="meta">${icon("pin")} ${esc(next.venue)}</div>
           <div class="reminder">${icon("bell")} Reminder set for 1 hour before</div>
-        </a>` : `<p class="empty">No upcoming groups.<br><a class="link" href="#/home">Find one</a></p>`}
+        </a>
+        ${lastMsg(next.id) ? `<a class="chat-preview" href="#/chat/${next.id}">${icon("chat")}<div><b>${esc(lastMsg(next.id).from)}:</b> ${esc(lastMsg(next.id).text)}</div><small>${whenLabel(lastMsg(next.id).t)}</small></a>` : ""}` : `<p class="empty">No upcoming groups.<br><a class="link" href="#/home">Find one</a></p>`}
       ${rest.length ? `<h2>Upcoming</h2><div class="grid">` + rest.map((g) => card(g) + `<p class="note">${icon("bell")} Reminder set for 1 hour before</p>`).join("") + `</div>` : ""}
       ${past.length ? `<h2>Past</h2><div class="past grid">` + past.map(card).join("") + `</div>` : ""}</div>`;
+  },
+
+  // Group chat
+  chat(id) {
+    const g = state.groups.find((x) => x.id === Number(id));
+    if (!g) { location.hash = "#/home"; return; }
+    const msgs = chats[g.id] = chats[g.id] || [];
+    const pin = [...msgs].reverse().find((m) => m.pinned);
+    const head = `<div class="chat-head" style="${styleFor(g.course)}">
+        <a class="back-dark" href="#/group/${g.id}">${icon("back")}</a>
+        <span class="chat-mark">${esc(g.course.split(" ").pop())}</span>
+        <div><b>${esc(g.title)}</b><small>${count(g)} members · ${esc(g.day)}, ${esc(g.time)}</small></div>
+      </div>`;
+    if (!g.joined) {
+      app.innerHTML = `<div class="page medium chat-page">${head}<div class="empty">Join this group to read and send messages.<br><a class="btn" style="max-width:240px;margin:16px auto 0" href="#/group/${g.id}">Go to group</a></div></div>`;
+      return;
+    }
+    let lastDay = "";
+    const bubbles = msgs.map((m, i) => {
+      const mine = m.from === demoUser.short;
+      const day = (Date.now() - m.t) / 86400000 < 1 ? "Today" : new Date(m.t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+      const sep = day !== lastDay ? `<div class="day-sep">${day}</div>` : ""; lastDay = day;
+      const showName = !mine && (i === 0 || msgs[i - 1].from !== m.from);
+      return `${sep}<div class="msg ${mine ? "mine" : ""} ${m.pinned ? "is-pinned" : ""}">
+        ${!mine ? (showName ? avatar(m.from, 0) : `<span class="avatar-space"></span>`) : ""}
+        <div class="bubble">${showName ? `<b>${esc(m.from)}${m.from === g.host ? " · Host" : ""}</b>` : ""}${esc(m.text)}<small>${clock(m.t)}</small></div>
+      </div>`;
+    }).join("");
+    app.innerHTML = `<div class="page medium chat-page">${head}
+      ${pin ? `<div class="pinned">${icon("pin2")}<div><small>Pinned by ${esc(pin.from)}</small>${esc(pin.text.replace("📌 ", ""))}</div></div>` : ""}
+      <div class="msgs">${bubbles}<div id="typing" class="typing hidden"><span></span><span></span><span></span></div></div>
+      ${g.upcoming ? `<div class="quick">
+        <button data-q="I can't make it today, sorry 🙏">Can't make it</button>
+        <button data-q="Running about 10 minutes late ⏰">Running late</button>
+        <button data-q="On my way 🚶🏾‍♀️">On my way</button>
+        <button data-q="📌 Update: " data-pin="1">Post an update</button>
+      </div>` : ""}
+      <form id="composer" class="composer">
+        <input id="msg" placeholder="Message the group…" autocomplete="off">
+        <button aria-label="Send">${icon("send")}</button>
+      </form>
+    </div>`;
+    const input = document.getElementById("msg");
+    const send = (text) => {
+      text = text.trim();
+      if (!text || text === "📌 Update:") return;
+      msgs.push({ from: demoUser.short, text, t: Date.now(), pinned: text.startsWith("📌") });
+      render(false);
+      scrollChat();
+      const late = /can't make it|cannot|late/i.test(text);
+      const others = memberList(g).filter((m) => m !== demoUser.short);
+      const who = others[Math.floor(Math.random() * others.length)] || g.host;
+      setTimeout(() => { const t = document.getElementById("typing"); if (t && location.hash === "#/chat/" + g.id) { t.classList.remove("hidden"); scrollChat(); } }, 900);
+      setTimeout(() => {
+        const pool = late ? LATE_REPLIES : REPLIES;
+        msgs.push({ from: who, text: pool[Math.floor(Math.random() * pool.length)], t: Date.now() });
+        if (location.hash === "#/chat/" + g.id) { render(false); scrollChat(); }
+      }, 2600);
+    };
+    document.getElementById("composer").onsubmit = (e) => { e.preventDefault(); send(input.value); };
+    document.querySelectorAll(".quick button").forEach((b) => (b.onclick = () => {
+      if (b.dataset.pin) { input.value = b.dataset.q; input.focus(); } else send(b.dataset.q);
+    }));
+    scrollChat();
   },
 
   // Profile (bottom menu)
@@ -322,20 +429,23 @@ const screens = {
   },
 };
 
+function scrollChat() { requestAnimationFrame(() => { app.scrollTop = app.scrollHeight; }); }
+
 // ---------- Router ----------
 function render(animate = true) {
   const [, page, id] = (location.hash || "#/home").split("/");
   let show = screens[page] ? page : "home";
   if (!state.loggedIn && show !== "login") show = "login";
-  nav.classList.toggle("hidden", show === "login" || show === "group");
+  nav.classList.toggle("hidden", show === "login" || show === "group" || show === "chat");
   live.refresh = null;
   document.getElementById("topbar").classList.toggle("hidden", show === "login");
   nav.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show || (show === "create" && a.dataset.tab === "home")));
-  document.querySelectorAll(".top-links a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show || ((show === "group" || show === "create") && a.dataset.tab === "home")));
+  document.querySelectorAll(".top-links a").forEach((a) => a.classList.toggle("active", a.dataset.tab === show || ((show === "group" || show === "create" || show === "chat") && a.dataset.tab === "home")));
   const scroll = app.scrollTop;
   screens[show](id);
   if (animate) {
     app.scrollTop = 0;
+    if (show === "chat") scrollChat();
     app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
   } else {
     app.scrollTop = scroll;
