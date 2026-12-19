@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2E75B6">
+  <title>StudyMate – Find a study group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="screen">
+    <!-- Top bar (laptop): same menu items as the phone's bottom menu -->
+    <header id="topbar" class="topbar">
+      <div class="topbar-inner">
+        <a class="logo" href="#/home"><span class="logo-mark">S</span> StudyMate</a>
+        <nav class="top-links">
+          <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Home</a>
+          <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My Groups</a>
+          <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
+        </nav>
+        <a class="top-avatar" href="#/profile" title="Erica Ama Abakah"><span class="avatar" style="background:#2E75B6">EA</span></a>
+      </div>
+    </header>
+
+    <main id="app"></main>
+
+    <!-- Bottom menu (phone) -->
+    <nav id="nav" class="nav hidden">
+      <a href="#/home" data-tab="home"><span class="ico" data-i="home"></span>Home</a>
+      <a href="#/mine" data-tab="mine"><span class="ico" data-i="users"></span>My Groups</a>
+      <a href="#/profile" data-tab="profile"><span class="ico" data-i="user"></span>Profile</a>
+    </nav>
+    <div id="toast" class="toast"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
