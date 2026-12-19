@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate | Find Your Study Group</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="login-page" class="login-page">
+        <div class="login-container">
+
+            <div class="brand">
+                <h1>StudyMate</h1>
+                <p>Find people to study with on campus</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">University email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@st.ug.edu.gh"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Log in
+                </button>
+            </form>
+
+            <p class="signup-text">
+                New here?
+                <a href="#" id="show-signup">Create an account</a>
+            </p>
+
+            <form id="signup-form" class="hidden">
+                <div class="form-group">
+                    <label for="fullname">Full name</label>
+                    <input type="text" id="fullname"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">University email</label>
+                    <input type="email" id="signup-email"
+                        placeholder="you@st.ug.edu.gh" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password"
+                        placeholder="Create a password" required>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Create account
+                </button>
+                <p class="signup-text">
+                    Already have an account?
+                    <a href="#" id="show-login">Log in</a>
+                </p>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- MAIN APPLICATION -->
+    <div id="main-app" class="hidden">
+
+        <!-- HOME PAGE -->
+        <section id="home-page" class="app-page">
+
+            <header class="page-header">
+                <div class="dashboard-stats">
+    <div class="stat-card">
+        <span class="stat-icon">📚</span>
+        <p>Total study groups</p>
+        <h3 id="total-groups">0</h3>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">👥</span>
+        <p>Groups joined</p>
+        <h3 id="joined-groups">0</h3>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">📅</span>
+        <p>Upcoming sessions</p>
+        <h3 id="upcoming-count">0</h3>
+    </div>
+</div>
+                <p id="welcome-message">Hi there,</p>
+                <h2>Find a study group</h2>
+            </header>
+
+            <div class="search-section">
+                <input type="text" id="search-input"
+                    placeholder="Course code, e.g. DCIT 303">
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="today">Today</button>
+                    <button class="filter-btn" data-filter="week">This week</button>
+                </div>
+            </div>
+
+            <div class="groups-section">
+                <h3>Study groups</h3>
+                <div id="groups-list"></div>
+            </div>
+
+            <button class="primary-btn create-shortcut"
+                id="create-shortcut">
+                + Create a study group
+            </button>
+
+        </section>
+
+        <!-- GROUP DETAILS PAGE -->
+        <section id="details-page" class="app-page hidden">
+            <button class="back-btn" id="back-home">← Back</button>
+
+            <div id="group-details"></div>
+        </section>
+
+        <!-- CREATE GROUP PAGE -->
+        <section id="create-page" class="app-page hidden">
+            <h2>Create a group</h2>
+
+            <form id="create-group-form">
+
+                <div class="form-group">
+                    <label for="course-code">Course code</label>
+                    <input type="text" id="course-code"
+                        placeholder="e.g. DCIT 303" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="group-name">Group name</label>
+                    <input type="text" id="group-name"
+                        placeholder="e.g. Networks Exam Prep" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="group-date">Date</label>
+                        <input type="date" id="group-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="group-time">Time</label>
+                        <input type="time" id="group-time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="venue">Venue</label>
+                    <input type="text" id="venue"
+                        placeholder="e.g. Balme Library, Room 2" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="max-members">Maximum members</label>
+                    <input type="number" id="max-members"
+                        min="2" max="50" value="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">About the group</label>
+                    <textarea id="description"
+                        placeholder="What will the group study?"></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Create group
+                </button>
+
+            </form>
+        </section>
+
+        <!-- MY GROUPS PAGE -->
+        <section id="my-groups-page" class="app-page hidden">
+            <h2>My groups</h2>
+
+            <h3>Upcoming</h3>
+            <div id="upcoming-groups"></div>
+
+            <h3>Past</h3>
+            <div id="past-groups"></div>
+        </section>
+        <!-- SAVED GROUPS -->
+<section id="saved-page" class="app-page hidden">
+    <div class="section-heading">
+        <p class="eyebrow">YOUR SHORTLIST</p>
+        <h2>Saved groups</h2>
+        <p>Groups you want to check out later.</p>
+    </div>
+
+    <div id="saved-groups-list" class="feature-grid"></div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar-page" class="app-page hidden">
+    <div class="section-heading">
+        <p class="eyebrow">PLAN YOUR STUDY TIME</p>
+        <h2>Study calendar</h2>
+        <p>Keep track of upcoming study sessions.</p>
+    </div>
+
+    <div class="calendar-card">
+        <div class="calendar-heading">
+            <button id="previous-month" class="calendar-arrow">←</button>
+            <h3 id="calendar-month"></h3>
+            <button id="next-month" class="calendar-arrow">→</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+    </div>
+
+    <h3 class="calendar-events-heading">Sessions on selected date</h3>
+    <div id="calendar-events" class="feature-grid"></div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section id="notifications-page" class="app-page hidden">
+    <div class="section-heading">
+        <p class="eyebrow">STAY UPDATED</p>
+        <h2>Notifications</h2>
+        <p>Updates about your study activities.</p>
+    </div>
+
+    <button id="clear-notifications" class="secondary-btn">
+        Clear notifications
+    </button>
+
+    <div id="notifications-list"></div>
+</section>
+<!-- PROFILE PAGE -->
+<section id="profile-page" class="app-page hidden">
+
+    <div class="profile-header">
+        <div>
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h2>My Profile</h2>
+            <p class="profile-subtitle">Manage your student information and preferences.</p>
+        </div>
+        <span class="profile-header-icon">✦</span>
+    </div>
+
+    <div class="profile-main-card">
+        <div class="profile-avatar" id="profile-avatar">S</div>
+
+        <div class="profile-identity">
+            <h2 id="profile-name">Student Name</h2>
+            <p id="profile-email">student@st.ug.edu.gh</p>
+            <span class="student-badge">✦ StudyMate Student</span>
+        </div>
+
+        <button class="edit-profile-btn" id="edit-profile-btn">
+            ✎ Edit profile
+        </button>
+    </div>
+
+    <div class="profile-stat-grid">
+        <div class="profile-stat">
+            <span>📚</span>
+            <h3 id="profile-groups-count">0</h3>
+            <p>Groups joined</p>
+        </div>
+
+        <div class="profile-stat">
+            <span>♡</span>
+            <h3 id="profile-saved-count">0</h3>
+            <p>Saved groups</p>
+        </div>
+
+        <div class="profile-stat">
+            <span>📅</span>
+            <h3 id="profile-sessions-count">0</h3>
+            <p>Upcoming sessions</p>
+        </div>
+    </div>
+
+    <div class="profile-content-grid">
+
+        <div class="profile-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Student information</h3>
+                    <p>Your academic details</p>
+                </div>
+                <span>🎓</span>
+            </div>
+
+            <div class="profile-detail">
+                <span>Programme</span>
+                <strong id="profile-programme">Not added</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Level</span>
+                <strong id="profile-level">Not added</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>About me</span>
+                <strong id="profile-bio">Tell other students about yourself.</strong>
+            </div>
+        </div>
+
+        <div class="profile-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Preferences</h3>
+                    <p>Customise your experience</p>
+                </div>
+                <span>⚙️</span>
+            </div>
+
+            <div class="preference-row">
+                <div>
+                    <strong>Appearance</strong>
+                    <p>Switch between light and dark mode.</p>
+                </div>
+
+                <button id="theme-toggle" class="secondary-btn">
+                    🌙 Dark mode
+                </button>
+            </div>
+
+            <div class="preference-row">
+                <div>
+                    <strong>Notifications</strong>
+                    <p>View your latest StudyMate updates.</p>
+                </div>
+
+                <button class="secondary-btn"
+                    id="profile-notifications-btn">
+                    View alerts
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="profile-panel account-panel">
+        <h3>Account</h3>
+        <p>You're currently using the StudyMate student platform.</p>
+
+        <button class="logout-btn" id="logout-btn">
+            ↪ Log out
+        </button>
+    </div>
+
+    <div id="edit-profile-modal" class="profile-modal hidden">
+        <div class="profile-modal-content">
+            <div class="modal-heading">
+                <div>
+                    <h3>Edit your profile</h3>
+                    <p>Update your student information.</p>
+                </div>
+
+                <button id="close-profile-modal" class="modal-close">×</button>
+            </div>
+
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label for="edit-name">Full name</label>
+                    <input type="text" id="edit-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-programme">Programme</label>
+                    <input type="text" id="edit-programme"
+                        placeholder="e.g. BEd Information Technology">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-level">Level</label>
+                    <select id="edit-level">
+                        <option value="">Select level</option>
+                        <option value="Level 100">Level 100</option>
+                        <option value="Level 200">Level 200</option>
+                        <option value="Level 300">Level 300</option>
+                        <option value="Level 400">Level 400</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-bio">About me</label>
+                    <textarea id="edit-bio"
+                        placeholder="Tell other students a little about yourself..."></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Save changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+</section>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="home-page">
+                Home
+            </button>
+
+            <button class="nav-btn" data-page="my-groups-page">
+                My Groups
+            </button>
+
+            <button class="nav-btn" data-page="create-page">
+                Create
+            </button>
+
+            <button class="nav-btn" data-page="profile-page">
+                Profile
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="script.js"></script>
+<script src="features.js"></script>
+</body>
+</html>
