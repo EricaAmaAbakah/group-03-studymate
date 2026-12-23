@@ -79,7 +79,7 @@ prototypes/valerie-frontend/  Valerie's first version of the front end
 | Nice Nyuife Vinyo | UX designer (Figma screens and prototype) |
 | Stephanie Kyerewaa Adjapong | Business analyst (requirements) |
 | Valerie-Anne Yayra Morveh | Documentation lead (reports and slides) |
-| Arimeyaw Bartah Mohammed | Tester (QA) |
+| Bakah Bendov V.B | Tester (QA) |
 | John Boadi Baah | GitHub and deployment lead |
 
 TA / supervisor: Exodus Blessed Nyame
