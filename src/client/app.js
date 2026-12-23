@@ -308,7 +308,7 @@ const screens = {
       g.joined = !g.joined;
       render(false);
       toast(g.joined ? "Joined " + g.title + "! Reminder set." : "You left " + g.title + ".");
-      if (g.joined) setTimeout(checkReminders, 2600); else reminded.delete(g.id);
+      if (g.joined) { askNotifyPermission(); setTimeout(checkReminders, 2600); } else reminded.delete(g.id);
     };
   },
 
@@ -341,6 +341,7 @@ const screens = {
       });
       location.hash = "#/group/" + id;
       toast("Group created!");
+      askNotifyPermission();
       setTimeout(checkReminders, 2600);
     };
   },
@@ -594,9 +595,17 @@ function showReminder(g) {
     <div class="grow"><b>${esc(g.title)} starts in ${minsLeft(g)} min</b><small>${esc(g.time)} · ${esc(g.venue)}</small>
       <div class="r-actions"><a class="r-open" href="#/chat/${g.id}">Open chat</a><button class="r-close">Dismiss</button></div></div>`;
   reminderEl.classList.add("show");
+  if ("Notification" in window && Notification.permission === "granted") {
+    new Notification("StudyMate: " + g.title + " starts in " + minsLeft(g) + " min", { body: g.time + " · " + g.venue, tag: "session-" + g.id });
+  }
   const hide = () => reminderEl.classList.remove("show");
   reminderEl.querySelector(".r-open").onclick = hide;
   reminderEl.querySelector(".r-close").onclick = hide;
+}
+
+// Ask once, when the user joins or creates a group, so reminders also reach them in other tabs.
+function askNotifyPermission() {
+  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
 }
 
 function checkReminders() {
