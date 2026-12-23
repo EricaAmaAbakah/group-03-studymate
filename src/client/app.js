@@ -596,7 +596,8 @@ function showReminder(g) {
       <div class="r-actions"><a class="r-open" href="#/chat/${g.id}">Open chat</a><button class="r-close">Dismiss</button></div></div>`;
   reminderEl.classList.add("show");
   if ("Notification" in window && Notification.permission === "granted") {
-    new Notification("StudyMate: " + g.title + " starts in " + minsLeft(g) + " min", { body: g.time + " · " + g.venue, tag: "session-" + g.id });
+    // Some phones (e.g. Chrome on Android) don't allow new Notification(); the banner still shows.
+    try { new Notification("StudyMate: " + g.title + " starts in " + minsLeft(g) + " min", { body: g.time + " · " + g.venue, tag: "session-" + g.id }); } catch (e) {}
   }
   const hide = () => reminderEl.classList.remove("show");
   reminderEl.querySelector(".r-open").onclick = hide;
@@ -605,7 +606,7 @@ function showReminder(g) {
 
 // Ask once, when the user joins or creates a group, so reminders also reach them in other tabs.
 function askNotifyPermission() {
-  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
 }
 
 function checkReminders() {
