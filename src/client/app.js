@@ -308,6 +308,7 @@ const screens = {
       g.joined = !g.joined;
       render(false);
       toast(g.joined ? "Joined " + g.title + "! Reminder set." : "You left " + g.title + ".");
+      if (g.joined) setTimeout(checkReminders, 2600); else reminded.delete(g.id);
     };
   },
 
@@ -340,6 +341,7 @@ const screens = {
       });
       location.hash = "#/group/" + id;
       toast("Group created!");
+      setTimeout(checkReminders, 2600);
     };
   },
 
@@ -576,7 +578,34 @@ const SOON = { notifications: "home", rate: "mine", notes: "home", calendar: "ho
 
 function scrollChat() { requestAnimationFrame(() => { app.scrollTop = app.scrollHeight; }); }
 
-// ---------- Router ----------
+// ---------- Session reminders: 1 hour before each joined session ----------
+const REMIND_BEFORE = 60 * 60000;
+const reminded = new Set();
+const reminderEl = document.getElementById("reminder");
+const minsLeft = (g) => Math.max(1, Math.round((g.start - Date.now()) / 60000));
+
+function dueReminders() {
+  const now = Date.now();
+  return state.groups.filter((g) => g.joined && g.upcoming && !reminded.has(g.id) && g.start > now && g.start - now <= REMIND_BEFORE);
+}
+
+function showReminder(g) {
+  reminderEl.innerHTML = `<span class="r-ico">${icon("bell")}</span>
+    <div class="grow"><b>${esc(g.title)} starts in ${minsLeft(g)} min</b><small>${esc(g.time)} · ${esc(g.venue)}</small>
+      <div class="r-actions"><a class="r-open" href="#/chat/${g.id}">Open chat</a><button class="r-close">Dismiss</button></div></div>`;
+  reminderEl.classList.add("show");
+  const hide = () => reminderEl.classList.remove("show");
+  reminderEl.querySelector(".r-open").onclick = hide;
+  reminderEl.querySelector(".r-close").onclick = hide;
+}
+
+function checkReminders() {
+  if (!state.loggedIn) return;
+  dueReminders().forEach((g) => { reminded.add(g.id); showReminder(g); });
+}
+setInterval(checkReminders, 30000);
+
+
 function render(animate = true) {
   const [, page, id] = (location.hash || "#/home").split("/");
   let show = screens[page] ? page : "home";
@@ -599,3 +628,4 @@ function render(animate = true) {
 
 window.addEventListener("hashchange", () => render(true));
 render(true);
+checkReminders();

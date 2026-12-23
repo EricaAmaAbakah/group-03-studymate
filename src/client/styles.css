@@ -297,6 +297,33 @@ input:focus, textarea:focus { outline: none; border-color: var(--primary); }
 .toast.show { opacity: 1; transform: none; }
 .toast .ico { width: 18px; height: 18px; color: #6EE7A8; }
 
+/* Session reminder (1 hour before) */
+.reminder-pop {
+  position: absolute;
+  left: 16px; right: 16px; top: 16px;
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 14px 16px;
+  border-radius: 16px;
+  border-left: 4px solid var(--primary);
+  box-shadow: 0 12px 32px rgba(20, 40, 80, 0.18);
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 11;
+}
+.reminder-pop.show { opacity: 1; transform: none; pointer-events: auto; }
+.reminder-pop .r-ico { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 12px; background: #E6F0FB; color: var(--primary); }
+.reminder-pop .r-ico .ico { width: 20px; height: 20px; }
+.reminder-pop b { display: block; font-size: 14.5px; }
+.reminder-pop small { display: block; color: var(--grey); font-size: 12.5px; margin-top: 2px; }
+.reminder-pop .r-actions { display: flex; gap: 14px; margin-top: 10px; }
+.reminder-pop .r-actions a, .reminder-pop .r-actions button { font: inherit; font-size: 13px; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+.reminder-pop .r-open { color: var(--primary); }
+.reminder-pop .r-close { color: var(--grey); }
+
 
 /* Members card (same on phone and laptop) */
 .detail-side { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2px 16px 16px; margin-top: 20px; }
@@ -364,6 +391,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--primary); }
   .bottom-action { position: static; margin: 20px 0 0; padding: 0; background: none; }
   .next-up { max-width: 600px; }
   .toast { left: auto; right: 32px; bottom: 32px; width: 380px; }
+  .reminder-pop { left: auto; right: 32px; top: 84px; width: 380px; }
 
   .login-wrap { min-height: 100vh; display: grid; place-items: center; margin: 0 -40px; background: radial-gradient(circle at 30% 20%, #E3EEFA, var(--bg) 60%); }
   .login { width: 420px; min-height: 0; background: var(--white); border-radius: 22px; box-shadow: 0 20px 50px rgba(20, 40, 80, 0.12); padding: 40px; }
