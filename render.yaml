@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: studymate-group3
+    runtime: static
+    rootDir: src/client
+    buildCommand: echo "Static client ready"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
