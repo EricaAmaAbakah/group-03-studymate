@@ -1,8 +1,8 @@
-﻿# StudyMate Deployment Guide
+# StudyMate Deployment Guide
 
 - **Live URL:** https://studymate-group3.onrender.com
-- **Source:** src/client (static HTML, CSS, and vanilla JS demo)
-- **Blueprint:** ender.yaml (Static Site, publish path . inside ootDir: src/client)
+- **Source:** `src/client` (static HTML, CSS, and vanilla JS demo)
+- **Blueprint:** `render.yaml` (static site, publish path `.` inside `rootDir: src/client`)
 
 ## Release & Branch Workflow
 1. Keep main protected; develop on feature/chore branches and open a PR.
