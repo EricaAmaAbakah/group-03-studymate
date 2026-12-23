@@ -32,6 +32,7 @@ Links users to the groups they join.
 - `group_id` (FK → `study_groups.id`)
 - `user_id` (FK → `users.id`)
 - `joined_at`
+- Primary key: (`group_id`, `user_id`), so a student can only join a group once
 
 ### 4. `group_comments`
 Stores comments/messages inside each study group.
@@ -39,11 +40,13 @@ Stores comments/messages inside each study group.
 - `group_id` (FK → `study_groups.id`)
 - `user_id` (FK → `users.id`)
 - `body`
+- `is_pinned` (true for updates like a venue or time change, shown at the top of the chat)
 - `created_at`
 
 ### 5. `session_reminders`
 Tracks the 1-hour pre-session reminders.
 - `id` (PK)
 - `group_id` (FK → `study_groups.id`)
-- `remind_at`
+- `user_id` (FK → `users.id`), the student being reminded
+- `remind_at` (`meeting_time` minus 1 hour)
 - `status` (`pending` or `sent`)

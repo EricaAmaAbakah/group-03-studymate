@@ -55,6 +55,7 @@ Any change to scope must go through a change request. See [Contributing](#contri
 | [Assignment 2 – Project Plan report](docs/Assignment2_Project_Plan_Report.pdf) | The written report for Assignment 2 |
 | [Assignment 3 – Time and Cost slides](docs/Assignment3_Time_and_Cost.pptx) | Schedule, critical path and budget |
 | [Figma prototype (PDF)](design/StudyMate_Figma_Prototype.pdf) | Every screen, the coming-soon features and the roadmap |
+| [Database schema](docs/database-schema.md) | Tables for users, groups, members, chat messages and reminders |
 
 ## Repository layout
 
