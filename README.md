@@ -26,7 +26,7 @@ Finding people to study with is hard. Study groups are scattered across WhatsApp
 |---|---|
 | Duration | 12 weeks |
 | Team | 10 members |
-| Budget | GH₵200 total (about GH₵20 per member), including a GH₵40 reserve |
+| Budget | GH₵200 total (about GH₵20 per member), including a GH₵30 reserve (database, data, Claude Pro share) |
 | Tools | Jira (tasks), GitHub (code), Slack (communication), Figma (design) |
 
 ### Milestones
