@@ -55,6 +55,13 @@ const avatar = (n, i) => `<span class="avatar" style="background:${AV[(n.charCod
 function dayFrom(offset) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offset); return d; }
 function dayLabel(offset) { return dayFrom(offset).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", ""); }
 const OFFSET = { 1: 0, 2: 1, 3: 2, 5: 3, 6: 4, 4: -15 };
+// Exact start time of a session, e.g. startAt(0, "7:00 PM") is today at 7 PM.
+function startAt(offset, time) {
+  const [, h, m, ap] = time.match(/(\d+):(\d+)\s*(AM|PM)/i);
+  const d = dayFrom(offset);
+  d.setHours((Number(h) % 12) + (ap.toUpperCase() === "PM" ? 12 : 0), Number(m));
+  return d.getTime();
+}
 
 // ---------- Demo data (same as the Figma screens) ----------
 const freshData = () => ({
@@ -78,7 +85,7 @@ const freshData = () => ({
     { id: 4, course: "DCIT 321", title: "Capstone Planning", day: dayLabel(-15), time: "3:00 PM", timeRange: "3:00 – 5:00 PM", venue: "CS Lab 1", max: 6, host: "Erica A.", upcoming: false,
       about: "Planning the HostelHub capstone features and Figma designs.",
       members: ["Erica A.", "John B.", "Alvin A.", "Valerie M.", "Nana N.", "Vinyo N."], joined: true },
-  ],
+  ].map((g) => ({ ...g, start: startAt(OFFSET[g.id], g.time) })),
 });
 
 let state = freshData();
@@ -301,6 +308,7 @@ const screens = {
       g.joined = !g.joined;
       render(false);
       toast(g.joined ? "Joined " + g.title + "! Reminder set." : "You left " + g.title + ".");
+      if (g.joined) { askNotifyPermission(); setTimeout(checkReminders, 2600); } else reminded.delete(g.id);
     };
   },
 
@@ -327,12 +335,14 @@ const screens = {
       const id = Math.max(...state.groups.map((g) => g.id)) + 1;
       const today = dayFrom(0); OFFSET[id] = Math.round((new Date(v("date") + "T00:00") - today) / 86400000);
       state.groups.unshift({
-        id, course: v("course").toUpperCase(), title: v("title"), day, time, timeRange: time, venue: v("venue"),
+        id, course: v("course").toUpperCase(), title: v("title"), day, time, timeRange: time, start: d.getTime(), venue: v("venue"),
         max: Number(v("max")), host: demoUser.short, upcoming: true,
         about: "New study group created by Erica.", members: [demoUser.short], joined: true,
       });
       location.hash = "#/group/" + id;
       toast("Group created!");
+      askNotifyPermission();
+      setTimeout(checkReminders, 2600);
     };
   },
 
@@ -569,7 +579,43 @@ const SOON = { notifications: "home", rate: "mine", notes: "home", calendar: "ho
 
 function scrollChat() { requestAnimationFrame(() => { app.scrollTop = app.scrollHeight; }); }
 
-// ---------- Router ----------
+// ---------- Session reminders: 1 hour before each joined session ----------
+const REMIND_BEFORE = 60 * 60000;
+const reminded = new Set();
+const reminderEl = document.getElementById("reminder");
+const minsLeft = (g) => Math.max(1, Math.round((g.start - Date.now()) / 60000));
+
+function dueReminders() {
+  const now = Date.now();
+  return state.groups.filter((g) => g.joined && g.upcoming && !reminded.has(g.id) && g.start > now && g.start - now <= REMIND_BEFORE);
+}
+
+function showReminder(g) {
+  reminderEl.innerHTML = `<span class="r-ico">${icon("bell")}</span>
+    <div class="grow"><b>${esc(g.title)} starts in ${minsLeft(g)} min</b><small>${esc(g.time)} · ${esc(g.venue)}</small>
+      <div class="r-actions"><a class="r-open" href="#/chat/${g.id}">Open chat</a><button class="r-close">Dismiss</button></div></div>`;
+  reminderEl.classList.add("show");
+  if ("Notification" in window && Notification.permission === "granted") {
+    // Some phones (e.g. Chrome on Android) don't allow new Notification(); the banner still shows.
+    try { new Notification("StudyMate: " + g.title + " starts in " + minsLeft(g) + " min", { body: g.time + " · " + g.venue, tag: "session-" + g.id }); } catch (e) {}
+  }
+  const hide = () => reminderEl.classList.remove("show");
+  reminderEl.querySelector(".r-open").onclick = hide;
+  reminderEl.querySelector(".r-close").onclick = hide;
+}
+
+// Ask once, when the user joins or creates a group, so reminders also reach them in other tabs.
+function askNotifyPermission() {
+  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
+}
+
+function checkReminders() {
+  if (!state.loggedIn) return;
+  dueReminders().forEach((g) => { reminded.add(g.id); showReminder(g); });
+}
+setInterval(checkReminders, 30000);
+
+
 function render(animate = true) {
   const [, page, id] = (location.hash || "#/home").split("/");
   let show = screens[page] ? page : "home";
@@ -592,3 +638,4 @@ function render(animate = true) {
 
 window.addEventListener("hashchange", () => render(true));
 render(true);
+checkReminders();
