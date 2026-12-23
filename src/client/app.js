@@ -55,6 +55,13 @@ const avatar = (n, i) => `<span class="avatar" style="background:${AV[(n.charCod
 function dayFrom(offset) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offset); return d; }
 function dayLabel(offset) { return dayFrom(offset).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", ""); }
 const OFFSET = { 1: 0, 2: 1, 3: 2, 5: 3, 6: 4, 4: -15 };
+// Exact start time of a session, e.g. startAt(0, "7:00 PM") is today at 7 PM.
+function startAt(offset, time) {
+  const [, h, m, ap] = time.match(/(\d+):(\d+)\s*(AM|PM)/i);
+  const d = dayFrom(offset);
+  d.setHours((Number(h) % 12) + (ap.toUpperCase() === "PM" ? 12 : 0), Number(m));
+  return d.getTime();
+}
 
 // ---------- Demo data (same as the Figma screens) ----------
 const freshData = () => ({
@@ -78,7 +85,7 @@ const freshData = () => ({
     { id: 4, course: "DCIT 321", title: "Capstone Planning", day: dayLabel(-15), time: "3:00 PM", timeRange: "3:00 – 5:00 PM", venue: "CS Lab 1", max: 6, host: "Erica A.", upcoming: false,
       about: "Planning the HostelHub capstone features and Figma designs.",
       members: ["Erica A.", "John B.", "Alvin A.", "Valerie M.", "Nana N.", "Vinyo N."], joined: true },
-  ],
+  ].map((g) => ({ ...g, start: startAt(OFFSET[g.id], g.time) })),
 });
 
 let state = freshData();
@@ -327,7 +334,7 @@ const screens = {
       const id = Math.max(...state.groups.map((g) => g.id)) + 1;
       const today = dayFrom(0); OFFSET[id] = Math.round((new Date(v("date") + "T00:00") - today) / 86400000);
       state.groups.unshift({
-        id, course: v("course").toUpperCase(), title: v("title"), day, time, timeRange: time, venue: v("venue"),
+        id, course: v("course").toUpperCase(), title: v("title"), day, time, timeRange: time, start: d.getTime(), venue: v("venue"),
         max: Number(v("max")), host: demoUser.short, upcoming: true,
         about: "New study group created by Erica.", members: [demoUser.short], joined: true,
       });
