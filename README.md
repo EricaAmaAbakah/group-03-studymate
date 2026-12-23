@@ -62,7 +62,8 @@ Any change to scope must go through a change request. See [Contributing](#contri
 docs/      Project plan report, presentation and other documents
 design/    Figma links, wireframes and screen exports
 src/       Application source code
-  client/  Front end (screens and UI)
+  client/  Front end (screens and UI) – the live demo
+prototypes/valerie-frontend/  Valerie's first version of the front end
   server/  Back end (API, login, reminders)
 ```
 

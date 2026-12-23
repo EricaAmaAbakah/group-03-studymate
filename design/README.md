@@ -19,7 +19,7 @@ StudyMate's screens are designed in Figma first, then built in `src/client`.
 | 07 | Create a group | [view](screens/07-create-group.png) |
 | 08 | Profile (achievements and reviews) | [view](screens/08-profile.png) |
 
-## Coming soon (not in the demo yet)
+## Coming soon (preview screens in the demo, marked "Coming soon")
 
 | # | Screen | Image |
 |---|---|---|

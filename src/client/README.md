@@ -8,8 +8,9 @@ The StudyMate demo website, built from the Figma screens with plain HTML, CSS an
 - A live activity feed and counters simulate many students using the app at once.
 - Each group has a chat: members can say they can't make it, they're running late, or post a pinned update (like a venue change).
 - The same screens work on phones (bottom menu) and laptops (top menu, wider grid).
-- Screens: Login, Home / Search, Group Details, Create Group, My Groups (plus Profile).
+- Screens (same as Figma): Login, Home / Search, Group Details, Group Chat, My Groups, Create Group, Profile (rating, streak, achievements, reviews).
+- "Coming soon" previews, linked the same way as the Figma prototype: Notifications (bell on Home), Study calendar and Study spots (When / Where on a joined group), Shared notes (Notes in a chat), Rate a session (past groups, Profile) and Leaderboard (Top Host badge on Profile).
 
-**Suggested demo flow:** Home (watch Live activity) → search "DCIT 303" → open *Networks Exam Prep* → Join group → Open group chat → tap "Can't make it" → My Groups → + New group → Profile → Log out → Log in.
+**Suggested demo flow:** Home (watch Live activity) → search "DCIT 303" → open *Networks Exam Prep* → Join group → Open group chat → tap "Can't make it" → My Groups → + New group → Profile (tap the Top Host badge) → bell → Notifications → Log out → Log in.
 
 Files: `index.html` (page shell and bottom menu), `styles.css` (mobile-first styles), `app.js` (screens and demo data).

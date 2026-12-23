@@ -1,9 +1,10 @@
 
 name: Deploy StudyMate to GitHub Pages
 
+# Run it from the Actions tab ("Run workflow").
+# Before the first run: Settings > Pages > Source: GitHub Actions.
+# The main live site is on Render: https://studymate-group3.onrender.com
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -28,10 +29,10 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload frontend
+      - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: frontend
+          path: src/client
 
       - name: Deploy
         id: deployment
