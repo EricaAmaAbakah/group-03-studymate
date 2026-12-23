@@ -4,7 +4,8 @@ A mobile-friendly web app that helps University of Ghana students find and join 
 
 **UG Project Management – Group 03**
 
-**Live site:** https://studymate-group3.onrender.com
+**Live site:** https://studymate-group3.onrender.com  
+**Clickable Figma prototype:** https://www.figma.com/proto/mXaKfBCjm8TyIau08KZCjR?node-id=7-73&starting-point-node-id=7%3A73
 
 ## The problem
 
@@ -16,6 +17,7 @@ Finding people to study with is hard. Study groups are scattered across WhatsApp
 - Search study groups by course code
 - Join a group, or create one with a time, venue and size limit
 - Get a reminder 1 hour before each session
+- Chat with your group: say you can't make it, you're running late, or post a change
 - Admins can remove fake groups and block users who break the rules
 
 ## Project plan at a glance
@@ -24,7 +26,7 @@ Finding people to study with is hard. Study groups are scattered across WhatsApp
 |---|---|
 | Duration | 12 weeks |
 | Team | 10 members |
-| Budget | GH₵1,500 maximum |
+| Budget | GH₵200 total (about GH₵20 per member), including a GH₵40 reserve |
 | Tools | Jira (tasks), GitHub (code), Slack (communication), Figma (design) |
 
 ### Milestones
@@ -39,11 +41,20 @@ Finding people to study with is hard. Study groups are scattered across WhatsApp
 
 ### Scope
 
-**In scope:** university email sign-up, creating/searching/joining groups, session scheduling, reminders, admin page.
+**In scope:** university email sign-up, creating/searching/joining groups, session scheduling, reminders, group chat, admin page.
 
-**Out of scope (for now):** native Android/iPhone app, video calls or chat, payments, student portal integration, other universities.
+**Out of scope (for now):** native Android/iPhone app, video calls, payments, student portal integration, other universities.
 
 Any change to scope must go through a change request. See [Contributing](#contributing).
+
+## Documents
+
+| File | What it is |
+|---|---|
+| [Assignment 2 – Project Plan slides](docs/Assignment2_Project_Plan.pptx) | Integration and scope management presentation |
+| [Assignment 2 – Project Plan report](docs/Assignment2_Project_Plan_Report.pdf) | The written report for Assignment 2 |
+| [Assignment 3 – Time and Cost slides](docs/Assignment3_Time_and_Cost.pptx) | Schedule, critical path and budget |
+| [Figma prototype (PDF)](design/StudyMate_Figma_Prototype.pdf) | Every screen, the coming-soon features and the roadmap |
 
 ## Repository layout
 
@@ -59,16 +70,16 @@ src/       Application source code
 
 | Name | Role |
 |---|---|
-| Erica Ama Abakah | Project leader and UI developer |
-| Nana Akosua Nimfah-Essuman | |
-| Oluwanifemi Abdul-rahman Salami | |
-| Abdulmalik Olamilekan Ajilogba | |
-| Alvin Afoakwa | |
-| Nice Nyuife Vinyo | |
-| Stephanie Kyerewaa Adjapong | |
-| Valerie-Anne Yayra Morveh | |
-| Arimeyaw Bartah Mohammed | |
-| John Boadi Baah | |
+| Erica Ama Abakah | Group leader and UI developer |
+| Nana Akosua Nimfah-Essuman | Scrum master (Jira board, tasks and deadlines) |
+| Oluwanifemi Abdul-rahman Salami | Frontend developer |
+| Abdulmalik Olamilekan Ajilogba | Backend developer |
+| Alvin Afoakwa | Database developer |
+| Nice Nyuife Vinyo | UX designer (Figma screens and prototype) |
+| Stephanie Kyerewaa Adjapong | Business analyst (requirements) |
+| Valerie-Anne Yayra Morveh | Documentation lead (reports and slides) |
+| Arimeyaw Bartah Mohammed | Tester (QA) |
+| John Boadi Baah | GitHub and deployment lead |
 
 TA / supervisor: Exodus Blessed Nyame
 
